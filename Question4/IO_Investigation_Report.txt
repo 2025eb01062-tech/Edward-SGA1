@@ -1,0 +1,21 @@
+File Access and I/O Investigation Report
+Name: Edward
+
+1. Open Files Identified
+Command executed: lsof -p $$
+Observations: The 'lsof' utility successfully exposed the active file handles maintained by the current Bash shell process ($$). The output confirmed that even a simple terminal session continuously references underlying shared C libraries, character files, and execution binaries.
+
+2. File Descriptor Observations
+Command executed: ls -l /proc/$$/fd
+Observations: Querying the process file descriptor directory revealed the three foundational POSIX data streams: '0' (Standard Input), '1' (Standard Output), and '2' (Standard Error). All three numerical handles symlinked directly to the active pseudo-terminal device (/dev/pts/0), proving that standard I/O defaults to the user's display.
+
+3. Output Redirection and Error Redirection Results
+Commands executed: echo "..." > standard_output.log && ls /nonexistent_directory_path 2> standard_error.log
+Observations: Using the single greater-than operator (>) successfully captured standard output (stream 1) and routed it into 'standard_output.log'. Using '2>' successfully intercepted the standard error stream (stream 2) triggered by the bad directory query and isolated it inside 'standard_error.log'. This verifies that log streams can be decoupled to prevent visual terminal clutter.
+
+4. Resource Limits Observed
+Command executed: ulimit -a
+Observations: The 'ulimit -a' command detailed the kernel enforcement boundaries provisioned for the user account. Key operational ceilings identified include the maximum number of simultaneously open file descriptors ('open files', typically capped at 1024) and the maximum allowable user processes.
+
+5. Explanation of How Linux Manages File I/O
+Linux manages input/output operations through a singular architectural philosophy: "Everything is a file." Whether an application is reading from a physical keyboard, writing to a solid-state drive, sending packets over a network socket, or printing text to a monitor, the kernel treats the interaction as a simple stream of bytes addressed to a numerical File Descriptor. By abstracting hardware devices into standardized numerical handles, Linux allows system engineers to dynamically redirect, pipe, or capture application logs and error states without modifying the core software code.

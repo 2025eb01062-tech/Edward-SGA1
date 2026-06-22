@@ -1,0 +1,22 @@
+Linux Environment Verification Report
+Name: Edward
+
+1. Username and Groups
+Commands executed: whoami && groups
+Observations: Executing 'whoami' outputted my active logged-in username, confirming I am operating as 'edward'. The 'groups' command displayed the assigned system groups for my account, verifying standard user access privileges within the Ubuntu Linux environment.
+
+2. Current Shell
+Command executed: echo $SHELL
+Observations: Querying the $SHELL environment variable returned '/bin/bash'. This confirms that the default command-line interpreter provisioned for my session is the Bourne Again Shell (Bash).
+
+3. Current Working Directory
+Command executed: pwd
+Observations: The 'pwd' (print working directory) utility outputted the absolute path '/home/edward/Edward-SGA1/Question1'. This confirms that my terminal session is positioned inside the correct workspace directory for this specific lab problem.
+
+4. List of Files and Directories
+Command executed: ls -la
+Observations: Using 'ls -la' listed all visible and hidden system files (indicated by the leading dot). The output confirmed the presence of the current working directory (.) and parent directory (..), along with their read, write, and execute permission strings.
+
+5. Network Connectivity Verification
+Command executed: ping -c 4 google.com
+Observations: Transmitting 4 ICMP echo request packets to google.com resulted in 4 packets received with 0% packet loss. This verifies active DNS resolution and successful outbound external network communication from the Linux subsystem.

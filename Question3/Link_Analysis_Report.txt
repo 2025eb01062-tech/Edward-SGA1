@@ -1,0 +1,21 @@
+File System and Link Analysis Report
+Name: Edward
+
+1. Inode Numbers Observed
+Command executed: ls -li
+Observations: The master file ('source_file.txt') and the hard link ('hard_link.txt') shared the exact same inode number. Conversely, the symbolic link ('sym_link.txt') was allocated an entirely separate, unique inode number.
+
+2. Comparison Between Hard Link and Symbolic Link
+Commands executed: ln source_file.txt hard_link.txt && ln -s source_file.txt sym_link.txt
+Observations: A hard link acts as a direct duplicate entry pointing to the physical data blocks on the hard drive; it is literally a second valid name for the underlying data. A symbolic (soft) link acts merely as an independent pointer file containing the text string of the target file's path.
+
+3. Metadata Collected Using Linux Utilities
+Command executed: stat source_file.txt
+Observations: The 'stat' utility revealed structural inode data, including the File Inode number, total allocated blocks, access permissions (0644/-rw-r--r--), and a Link Count of '2' (confirming the hard link's attachment). It also recorded precise timestamps for Access (atime), Modify (mtime), and Change (ctime).
+
+4. Effect of Deleting the Original File
+Commands executed: rm source_file.txt && cat hard_link.txt && cat sym_link.txt
+Observations: Deleting 'source_file.txt' turned the symbolic link into a 'dangling link'; attempting to read it returned a 'No such file or directory' error because its target path vanished. However, reading 'hard_link.txt' successfully returned the original text string, proving that raw disk data is preserved as long as its hard link count remains greater than zero.
+
+5. Experimental Conclusions
+This lab proves that Linux separates a file's human-readable name from its actual raw data (stored inside the Inode). Symbolic links are fragile because they point to a filename. Hard links are robust data-loss preventers because the OS treats every hard link as an equal co-owner of the data blocks, only wiping the actual disk space when the final hard link is deleted.

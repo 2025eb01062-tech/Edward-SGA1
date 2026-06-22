@@ -1,0 +1,24 @@
+Storage Health Assessment Report
+Name: Edward
+
+1. Available Storage Devices
+Command executed: lsblk
+Observations: The 'lsblk' utility mapped the foundational block devices provisioned to this Linux instance. It detailed the primary disk drive along with its active structural partitions, confirming healthy physical attachment to the subsystem kernel.
+
+2. Mounted File Systems
+Command executed: df -h
+Observations: Using 'df -h' displayed all actively mounted file systems formatted in human-readable gigabyte/megabyte blocks. The primary root partition (/) demonstrated adequate available overhead, operating well within safe capacity thresholds.
+
+3. Disk Usage Statistics
+Command executed: du -sh /home/edward/Edward-SGA1
+Observations: The 'du -sh' utility calculated the cumulative storage space consumed by my project workspace. The minimal megabyte footprint confirms that text files and symbolic links impose virtually zero structural load on the storage media.
+
+4. Inode Utilization
+Command executed: df -i
+Observations: Querying the file system index nodes via 'df -i' confirmed extremely low inode exhaustion (typically under 10% utilization). This guarantees that the partition has hundreds of thousands of available file headers remaining for future application deployments.
+
+5. Storage Health Observations
+The overarching storage architecture exhibits excellent operational health. There are no partitions nearing the critical 85% capacity warning threshold, index node availability is abundant, and mount points are structurally stable.
+
+6. Recommendations for Improving Storage Utilization
+To maintain optimal storage hygiene over time, system engineers should implement automated log rotation (via the 'logrotate' utility) to prevent application logs from uncontrollably expanding. Additionally, establishing user quotas on shared project directories will prevent individual accounts from monopolizing raw disk capacity.

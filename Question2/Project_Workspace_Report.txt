@@ -1,0 +1,21 @@
+Secure Project Workspace Setup Report
+Name: Edward
+
+1. Directory Structure Created
+Command executed: mkdir secure_workspace
+Observations: Created a dedicated project directory named 'secure_workspace' within the Question2 environment to isolate sensitive project documentation.
+
+2. File Permissions Before and After Modification
+Commands executed: ls -ld secure_workspace && chmod 700 secure_workspace && ls -ld secure_workspace
+Observations: Prior to modification, the directory held default 'drwxr-xr-x' (755) permissions, allowing public read and execute access. Post-modification via 'chmod 700', the permission string hardened to 'drwx------', successfully revoking all access from Group and Other user tiers.
+
+3. Ownership Details
+Command executed: ls -ld secure_workspace
+Observations: The long listing output confirms that the User Owner is 'edward' and the assigned Group Owner is 'edward'.
+
+4. Umask Value Used
+Command executed: umask
+Observations: Querying the system umask returned '0022'. This standard default octal mask dictates why newly initialized directories automatically inherit 755 permissions (777 minus 022) prior to manual override.
+
+5. Explanation of Data Protection
+Configuring directory permissions to '700' (drwx------) guarantees absolute discretionary access control. It ensures that only the authenticated data owner (edward) possesses the authority to view, populate, modify, or execute files within the workspace, mathematically eliminating the risk of horizontal data exposure or unauthorized tampering by other local system accounts.
