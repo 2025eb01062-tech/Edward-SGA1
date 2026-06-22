@@ -1,2 +1,3 @@
 # Edward-SGA1
-Command Line Interfaces and Scripting
+2025EB01062
+Staff Graded Lab Assignment SGA 1 - Command Line Interfaces and Scripting
